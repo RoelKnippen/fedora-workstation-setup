@@ -13,18 +13,32 @@ set -euo pipefail
 echo "KNICT Fedrora Workstation Setup"
 echo "Starting workstation configuration..."
 
-#---------------------------------------------------------
-# Validate operating system
-#---------------------------------------------------------
+
+# ------------------------------------------------------------
+# Preflight: Validate operating system and architecture
+# ------------------------------------------------------------
 
 source /etc/os-release
 
 if [[ "$ID" != "fedora" ]]; then
-    echo "ERROR: This script only supports Fedora Linux"
+    echo "ERROR: This script only supports Fedora Linux."
+    exit 1
+fi
+
+if [[ "$VERSION_ID" != "45" ]]; then
+    echo "ERROR: This script was designed for Fedora 45."
+    exit 1
+fi
+
+ARCHITECTURE="$(uname -m)"
+
+if [[ "$ARCHITECTURE" != "aarch64" ]]; then
+    echo "ERROR: This script requires ARM64 (aarch64)."
     exit 1
 fi
 
 echo "Operating system verified: $PRETTY_NAME"
+echo "Architecture verified: $ARCHITECTURE"
 
 #---------------------------------------------------------
 # Check required package manager
@@ -49,14 +63,20 @@ fi
 echo "Flatpak package manager verified"
 
 #-----------------------------------------------------------
-# Update Fedora RPM packages
+# Validate administrative privileges
 #-----------------------------------------------------------
 
 sudo -v
+echo "Administrative privileges verified"
 
-echo "Checking and installing Fedora system updates..."
+#-----------------------------------------------------------
+# System Updates
+#-----------------------------------------------------------
 
-sudo dnf upgrade --refresh -y
+echo "System updates are not applied automatically."
+echo "Review available Fedora updates before installation."
+
+# sudo dnf upgrade --refresh -y
 
 echo "Fedora system update completed."
 
