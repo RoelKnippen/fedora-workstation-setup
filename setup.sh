@@ -62,6 +62,21 @@ fi
 
 echo "Flatpak package manager verified"
 
+
+# ---------------------------------------------------------
+# Preflight: Verify Fedora repository metadata
+# ---------------------------------------------------------
+
+echo "Checking Fedora repository metadata..."
+
+if sudo dnf --setopt=zchunk=False makecache --refresh; then
+    echo "Fedora repository metadata verified."
+else
+    echo "ERROR: Unable to refresh Fedora repositories."
+    exit 1
+fi
+
+
 #-----------------------------------------------------------
 # Validate administrative privileges
 #-----------------------------------------------------------
@@ -75,10 +90,6 @@ echo "Administrative privileges verified"
 
 echo "System updates are not applied automatically."
 echo "Review available Fedora updates before installation."
-
-# sudo dnf upgrade --refresh -y
-
-echo "Fedora system update completed."
 
 #------------------------------------------------------------
 # Installing required RPM packages
