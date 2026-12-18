@@ -8,7 +8,7 @@
 # Project: KNICT - Open Source Thoughts
 #=========================================================
 
-set -auo pipefail
+set -euo pipefail
 
 echo "KNICT Fedrora Workstation Setup"
 echo "Starting workstation configuration..."
@@ -87,7 +87,7 @@ echo "Checking flathub repository..."
 if ! flatpak remotes --columns=name | grep -Fxq "flathub"; then
     echo "Adding flathub repository..."
 
-    sudo flatpak remote-add --system --if-not-exists flathub\
+    sudo flatpak remote-add --system --if-not-exists flathub \
         https://flathub.org/repo/flathub.flatpakrepo
 
 fi
