@@ -87,7 +87,7 @@ echo "Checking flathub repository..."
 if ! flatpak remotes --columns=name | grep -Fxq "flathub"; then
     echo "Adding flathub repository..."
 
-    sudo flatpak remmote-add --system --if-not-exists flathub\
+    sudo flatpak remote-add --system --if-not-exists flathub\
         https://flathub.org/repo/flathub.flatpakrepo
 
 fi
