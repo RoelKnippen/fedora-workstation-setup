@@ -10,7 +10,27 @@
 
 set -euo pipefail
 
-echo "KNICT Fedrora Workstation Setup"
+
+# ------------------------------------------------------------
+# Command-line options
+# ------------------------------------------------------------
+
+RUN_SYSTEM_UPDATE=false
+
+case "${1:-}" in
+    "")
+        ;;
+    --system-update)
+        RUN_SYSTEM_UPDATE=true
+        ;;
+    *)
+        echo "Usage: $0 [--system-update]"
+        exit 1
+        ;;
+esac
+
+
+echo "KNICT Fedora Workstation Setup"
 echo "Starting workstation configuration..."
 
 
@@ -40,6 +60,13 @@ fi
 echo "Operating system verified: $PRETTY_NAME"
 echo "Architecture verified: $ARCHITECTURE"
 
+#-----------------------------------------------------------
+# Validate administrative privileges
+#-----------------------------------------------------------
+
+sudo -v
+echo "Administrative privileges verified"
+
 #---------------------------------------------------------
 # Check required package manager
 #---------------------------------------------------------
@@ -56,12 +83,11 @@ echo "DNF package manager verified."
 #----------------------------------------------------------
 
 if ! command -v flatpak >/dev/null 2>&1; then
-    echo "ERROR: Flatpak package manager is nog available"
+    echo "ERROR: Flatpak package manager is not available"
     exit 1
 fi
 
 echo "Flatpak package manager verified"
-
 
 # ---------------------------------------------------------
 # Preflight: Verify Fedora repository metadata
@@ -76,20 +102,19 @@ else
     exit 1
 fi
 
+# ------------------------------------------------------------
+# Optional Fedora system update
+# ------------------------------------------------------------
 
-#-----------------------------------------------------------
-# Validate administrative privileges
-#-----------------------------------------------------------
+if [[ "$RUN_SYSTEM_UPDATE" == true ]]; then
+    echo "Updating Fedora system packages..."
+    sudo dnf --setopt=zchunk=False upgrade --refresh -y
+    echo "Fedora system update completed."
+else
+    echo "Skipping Fedora system updates."
+    echo "Use --system-update to explicitly enable updates."
+fi
 
-sudo -v
-echo "Administrative privileges verified"
-
-#-----------------------------------------------------------
-# System Updates
-#-----------------------------------------------------------
-
-echo "System updates are not applied automatically."
-echo "Review available Fedora updates before installation."
 
 #------------------------------------------------------------
 # Installing required RPM packages
@@ -101,11 +126,13 @@ echo "Review available Fedora updates before installation."
 
 echo "Ensuring required RPM packages are installed..."
 
-sudo dnf install -y \
+
+sudo dnf --setopt=zchunk=False install -y \
     git \
     python3 \
     python3-pip \
     libreoffice-writer
+
 
 echo "Required RPM packages verified."
 
@@ -115,7 +142,7 @@ echo "Required RPM packages verified."
 
 echo "Checking flathub repository..."
 
-if ! flatpak remotes --columns=name | grep -Fxq "flathub"; then
+if ! flatpak remotes --system --columns=name | grep -Fxq "flathub"; then
     echo "Adding flathub repository..."
 
     sudo flatpak remote-add --system --if-not-exists flathub \
