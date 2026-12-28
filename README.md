@@ -1,73 +1,118 @@
 # Fedora Workstation Setup
 
-A lightweight Bash automation for configuring a Fedora Workstation development environment.
+A lightweight Bash automation project for configuring a Fedora Workstation development environment.
 
-This project is part of **KNICT - Open Source Thoughts**, where we explore Linux, open-source technologies, and practical automation,
+This project is part of **KNICT — Open Source Thoughts**, where we explore Linux, open-source technologies, and practical automation.
 
 ## Overview
-the setup.sh automates the essential workstation configuration tasks that we previously performed manually
 
-It is designed for **Fedora Workstation 45 on ARM64 (aarch64)**, running on Oracle VirtualBox on Apple Silicon. Other Fedora environments have not been tested
+The `setup.sh` script automates essential workstation configuration tasks that we previously performed manually.
 
-The script performs the following operations
-* Validates that the operation system is Fedora
-* Verifies that DNF ans Flatpak are available
-* Requests administrative authorization using sudo
-* Updates Fedora RPM packages
-* Ensures Git, Python, pip and Libre office are installed
-* Configures the system-wide Flathub repository is necessary
-* Ensures Visual Studio code is installed through Flatpak
+It is designed and tested for **Fedora Workstation 45 on ARM64 (aarch64)**, running in Oracle VirtualBox on Apple Silicon.
 
-The script can he executed repeatedly without intentionally reinstalling applications that are already available.
+Other Fedora versions and processor architectures are not currently supported.
+
+### Features
+
+The script performs the following operations:
+
+- Validates the Fedora version and ARM64 architecture.
+- Verifies administrative privileges using `sudo`.
+- Checks whether DNF and Flatpak are available.
+- Refreshes Fedora repository metadata.
+- Installs Git, Python 3, pip, and LibreOffice Writer.
+- Configures the system-wide Flathub repository if necessary.
+- Ensures Visual Studio Code is installed through Flatpak.
+- Supports optional Fedora system updates.
+- Stops when a critical command fails.
+
+The script can be executed repeatedly without intentionally reinstalling applications that are already available.
 
 ## Requirements
 
-* Fedora Linux with Bash
-* DNF and Flatpak
-* Internet connectivity
-* A user account to execute commands with sudo
+- Fedora Workstation 45
+- ARM64 (`aarch64`) architecture
+- Bash
+- DNF and Flatpak
+- Internet connectivity
+- A user account with `sudo` privileges
 
 ## Installation
 
-Clone the repository
-'''bash
-git clone https://github.com/roelknippen/fedora-workstation-setup.git
-'''
+Clone the public GitHub repository:
 
-Navigation to the project directory
-'''bash
+```bash
+git clone https://github.com/RoelKnippen/fedora-workstation-setup.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd fedora-workstation-setup
-'''
+```
 
 Make the script executable:
-'''bash
+
+```bash
 chmod +x setup.sh
-'''
+```
 
-Execute the workstation setup
-''' bash
+Run the standard workstation setup:
+
+```bash
 ./setup.sh
-'''
+```
 
-## Document Structure
+This installs the required development tools without performing a full Fedora system upgrade.
 
-''' text
-+ Fedora-workstation-setup/
-    + README.md
-    + setup.sh
-'''
+## Optional System Updates
+
+The script also supports an optional system update:
+
+```bash
+./setup.sh --system-update
+```
+
+This runs a full Fedora RPM package update before installing the required development tools.
+
+**Important:** The optional update process has not yet been fully validated. During testing, we encountered repository metadata errors and RPM checksum mismatches, including failures involving kernel packages.
+
+The standard installation is currently the recommended, tested workflow.
+
+## Repository Structure
+
+```text
+fedora-workstation-setup/
+├── README.md
+└── setup.sh
+```
+
+## Development Roadmap
+
+We are continuing to improve the reliability of Fedora system updates.
+
+Planned improvements include:
+
+- Repository and package download validation.
+- Improved error handling and diagnostics.
+- Safer system update procedures.
+- Post-update verification.
+- More reliable kernel update handling.
+
+These improvements will be developed and tested before being integrated into the standard workflow.
 
 ## Related Articles
 
-This project accompanies our Fedora Workstation series on [**KNICT - Open Source Thoughts**] (https://blog.knict.nl)
+This project accompanies our Fedora Workstation series on **KNICT — Open Source Thoughts**.
 
-read the first article:
-[Building a Fedora Workstation on Apple Silicon with VirtualBox] (https://blog.knict.nl/articles/building-a-fedora-workstation-on-apple-silicon-with-virtualbox)
+**Part 1:** [Building a Fedora Workstation on Apple Silicon with VirtualBox](https://blog.knict.nl/articles/building-a-fedora-workstation-on-apple-silicon-with-virtualbox/)
 
-explore more articles at [blog.knict.nl] (https://blog.knict.nl)
+Explore more articles at [blog.knict.nl](https://blog.knict.nl).
 
 ## Disclaimer
 
-this project is provided as a practical learning example. Review and test the script before using it on your own systems 
+This project is provided as a practical learning example. Review and test the scripts before using them on your own systems.
 
-For production environments, additional security, compatibility, and change management may be required
+System updates may modify critical operating system components, including the Linux kernel. Create a backup or virtual machine snapshot before experimenting with updates.
+
+For production environments, additional security, compatibility testing, and change management may be required.
